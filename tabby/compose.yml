@@ -1,6 +1,6 @@
 services:
   tabby:
-    image: ghcr.io/eugeny/tabby-web:latest
+    image: ghcr.io/eugeny/tabby-web:latest@sha256:7d67ed7a331ee105b632f84ea5baa28127d59533677a364933657e124eaf46a4
     restart: always
     depends_on:
       - "${TABBY_DATABASE_SERVICE:-mariadb}"

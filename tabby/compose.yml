@@ -1,0 +1,19 @@
+services:
+  tabby:
+    image: ghcr.io/eugeny/tabby-web:latest
+    restart: always
+    depends_on:
+      - "${TABBY_DATABASE_SERVICE:-mariadb}"
+    ports:
+      - ${TABBY_PORT:-9234}:80
+    environment:
+      - DATABASE_URL=${TABBY_DATABASE_URL}
+      - PORT=80
+      - DEBUG=False
+      - SOCIAL_AUTH_GOOGLE_OAUTH2_KEY=${TABBY_SOCIAL_AUTH_GOOGLE_OAUTH2_KEY}
+      - SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET=${TABBY_SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET}
+      - SOCIAL_AUTH_REDIRECT_IS_HTTPS=${TABBY_SOCIAL_AUTH_REDIRECT_IS_HTTPS:-True}
+      - DOCKERIZE_ARGS="-wait tcp://${TABBY_DATABASE_SERVICE}:3306 -timeout 60s"
+    networks:
+      - backend
+      - frontend
